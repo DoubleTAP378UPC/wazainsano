@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiAvance · Detalle del curso</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="detalle">
+  <a href="#contenido-principal" class="enlace-salto">Saltar al contenido principal</a>
+
+  <!-- Encabezado pantalla final: incluye ⌂ ir al inicio -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__interior">
+      <div class="encabezado__izquierda">
+        <a href="index.html" class="boton-volver" aria-label="Ir al inicio">
+          <span aria-hidden="true">⌂</span>
+          <span>Ir al inicio</span>
+        </a>
+        <a href="index.html" class="marca" aria-label="MiAvance, ir al inicio">
+          <span class="marca__icono" aria-hidden="true">🎓</span>
+          <span class="marca__texto">MiAvance</span>
+        </a>
+      </div>
+
+      <button type="button" class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="index.html" class="navegacion__enlace">Inicio</a></li>
+          <li><a href="cursos.html" class="navegacion__enlace">Mis cursos</a></li>
+          <li><a href="detalle.html" class="navegacion__enlace" aria-current="page">Detalle de curso</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor principal">
+    <section class="cabecera-pagina" aria-labelledby="titulo-detalle-curso">
+      <div>
+        <span class="etiqueta-periodo" id="detalle-periodo">Periodo 2026-2</span>
+        <h1 id="titulo-detalle-curso" class="titulo-pagina">Base de Datos II</h1>
+        <p class="subtitulo-pagina" id="detalle-docente-info">Docente: Mg. Carlos Mendoza · 4 créditos</p>
+      </div>
+      <div id="detalle-insignia-estado">
+        <!-- Estado dinámico -->
+      </div>
+    </section>
+
+    <!-- Aviso destacado: nota necesaria en el examen final para aprobar -->
+    <section class="aviso aviso--meta" id="aviso-nota-necesaria" aria-live="polite">
+      <span class="aviso__icono" aria-hidden="true">🎯</span>
+      <div class="aviso__contenido">
+        <h2 class="aviso__titulo" id="titulo-nota-necesaria">Nota necesaria en el Examen Final: 13.5</h2>
+        <p id="texto-nota-necesaria">Con tu promedio acumulado actual, necesitas sacar al menos 13.5 sobre 20 en la evaluación restante para alcanzar la nota mínima aprobatoria (11.0).</p>
+      </div>
+    </section>
+
+    <!-- Tabla de evaluaciones con pesos y notas -->
+    <section class="tarjeta seccion" aria-labelledby="titulo-evaluaciones">
+      <div class="tarjeta__cabecera">
+        <h2 id="titulo-evaluaciones" class="titulo-seccion">Detalle de notas por evaluación</h2>
+        <span class="texto-secundario" id="detalle-promedio-acumulado">Promedio actual: 9.8 / 20</span>
+      </div>
+
+      <div class="contenedor-tabla">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th scope="col">Evaluación</th>
+              <th scope="col">Peso</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Nota</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla-evaluaciones">
+            <!-- Filas generadas dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Aviso informativo con recomendación académica -->
+    <section class="aviso aviso--info" aria-labelledby="titulo-recomendacion">
+      <span class="aviso__icono" aria-hidden="true">💡</span>
+      <div class="aviso__contenido">
+        <h2 class="aviso__titulo" id="titulo-recomendacion">Recomendación académica</h2>
+        <p id="texto-recomendacion">Agenda una tutoría de repaso antes del examen final y prioriza los temas de optimización de consultas, que representan el 40% de la evaluación.</p>
+      </div>
+    </section>
+
+    <!-- Único botón principal de la pantalla: Escribir al docente -->
+    <section class="acciones-detalle" aria-label="Contacto con el docente">
+      <a href="mailto:cmendoza@universidad.edu.pe?subject=Consulta%20acad%C3%A9mica%20-%20Base%20de%20Datos%20II" id="btn-escribir-docente" class="boton boton--principal">
+        <span aria-hidden="true">✉</span>
+        <span id="texto-boton-docente">Escribir al docente (cmendoza@universidad.edu.pe)</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p>¿Necesitas ayuda? Contacta a soporte: <a href="mailto:soporte.academico@universidad.edu.pe">soporte.academico@universidad.edu.pe</a></p>
+      <p class="pie__nota">MiAvance · Portal de seguimiento estudiantil</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

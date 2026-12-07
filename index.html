@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiAvance · Inicio</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="inicio">
+  <a href="#contenido-principal" class="enlace-salto">Saltar al contenido principal</a>
+
+  <!-- Encabezado global: sin botón izquierdo en inicio -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__interior">
+      <div class="encabezado__izquierda">
+        <a href="index.html" class="marca" aria-label="MiAvance, ir al inicio">
+          <span class="marca__icono" aria-hidden="true">🎓</span>
+          <span class="marca__texto">MiAvance</span>
+        </a>
+      </div>
+
+      <button type="button" class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a href="index.html" class="navegacion__enlace" aria-current="page">Inicio</a></li>
+          <li><a href="cursos.html" class="navegacion__enlace">Mis cursos</a></li>
+          <li><a href="detalle.html" class="navegacion__enlace">Detalle de curso</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor principal">
+    <!-- Cabecera de bienvenida y estado de sincronización (H1) -->
+    <section class="cabecera-pagina" aria-labelledby="titulo-inicio">
+      <div>
+        <h1 id="titulo-inicio" class="titulo-pagina">Hola, Andrea</h1>
+        <p class="subtitulo-pagina">Ciclo 2026-2 · Ingeniería de Sistemas</p>
+      </div>
+
+      <div class="estado-sincronizacion" role="status" aria-live="polite">
+        <span id="texto-actualizacion">Actualizado hace 1 min</span>
+        <button type="button" class="boton-icono" id="btn-actualizar" aria-label="Actualizar notas ahora" title="Actualizar datos">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Indicadores clave del ciclo (4 en fila en escritorio) -->
+    <section aria-labelledby="titulo-indicadores" class="seccion">
+      <h2 id="titulo-indicadores" class="solo-lectura">Resumen del ciclo</h2>
+      <div class="rejilla-indicadores" id="contenedor-indicadores">
+        <article class="tarjeta-indicador">
+          <span class="tarjeta-indicador__etiqueta">Promedio ponderado</span>
+          <strong class="tarjeta-indicador__valor" id="ind-promedio">13.4</strong>
+          <span class="tarjeta-indicador__detalle">Escala 0 a 20</span>
+        </article>
+
+        <article class="tarjeta-indicador">
+          <span class="tarjeta-indicador__etiqueta">Cursos matriculados</span>
+          <strong class="tarjeta-indicador__valor" id="ind-cursos">5</strong>
+          <span class="tarjeta-indicador__detalle">20 créditos activos</span>
+        </article>
+
+        <article class="tarjeta-indicador">
+          <span class="tarjeta-indicador__etiqueta">Asistencia general</span>
+          <strong class="tarjeta-indicador__valor" id="ind-asistencia">88%</strong>
+          <span class="tarjeta-indicador__detalle">Mínimo exigido: 70%</span>
+        </article>
+
+        <article class="tarjeta-indicador tarjeta-indicador--alerta">
+          <span class="tarjeta-indicador__etiqueta">Alertas de riesgo</span>
+          <strong class="tarjeta-indicador__valor" id="ind-alertas">2</strong>
+          <span class="tarjeta-indicador__detalle">Requieren atención</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Escritorio: lista de cursos en riesgo y accesos rápidos lado a lado -->
+    <div class="rejilla-inicio-inferior">
+      <section class="tarjeta seccion" aria-labelledby="titulo-riesgo">
+        <div class="tarjeta__cabecera">
+          <h2 id="titulo-riesgo" class="titulo-seccion">Cursos en riesgo</h2>
+          <span class="insignia insignia--riesgo"><span aria-hidden="true">✕</span> Prioridad</span>
+        </div>
+        <p class="texto-secundario">Asignaturas con promedio proyectado menor a 11 o evaluaciones críticas pendientes.</p>
+
+        <ul class="lista-riesgo" id="lista-cursos-riesgo">
+          <!-- Renderizado dinámico desde js/app.js -->
+        </ul>
+
+        <div class="acciones-seccion">
+          <a href="cursos.html" class="boton boton--principal">Ver mis cursos</a>
+        </div>
+      </section>
+
+      <aside class="tarjeta seccion" aria-labelledby="titulo-accesos">
+        <h2 id="titulo-accesos" class="titulo-seccion">Accesos rápidos</h2>
+        <p class="texto-secundario">Atajos frecuentes para planificar tu semana académica.</p>
+
+        <div class="lista-accesos">
+          <a href="cursos.html" class="tarjeta-acceso">
+            <span class="tarjeta-acceso__icono" aria-hidden="true">📚</span>
+            <span class="tarjeta-acceso__contenido">
+              <strong>Mis cursos del ciclo</strong>
+              <span>Revisa avance, notas y estado por asignatura</span>
+            </span>
+            <span class="tarjeta-acceso__flecha" aria-hidden="true">→</span>
+          </a>
+
+          <button type="button" class="tarjeta-acceso" id="btn-abrir-calendario" aria-expanded="false" aria-controls="panel-calendario">
+            <span class="tarjeta-acceso__icono" aria-hidden="true">📅</span>
+            <span class="tarjeta-acceso__contenido">
+              <strong>Calendario de evaluaciones</strong>
+              <span>Próximos exámenes finales y entregas</span>
+            </span>
+            <span class="tarjeta-acceso__flecha" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <!-- Panel desplegable inline de calendario académico -->
+        <div id="panel-calendario" class="panel-calendario" hidden>
+          <h3 class="titulo-menor">Próximas fechas · Ciclo 2026-2</h3>
+          <ul class="lista-fechas" id="lista-fechas-calendario">
+            <!-- Renderizado dinámico con fecha local -->
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p>¿Necesitas ayuda? Contacta a soporte: <a href="mailto:soporte.academico@universidad.edu.pe">soporte.academico@universidad.edu.pe</a></p>
+      <p class="pie__nota">MiAvance · Portal de seguimiento estudiantil</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
